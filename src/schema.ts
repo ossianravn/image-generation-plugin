@@ -19,6 +19,8 @@ export const optionsSchema = z.strictObject({
   frame_duration_ms: z.number().int().min(20).max(2000).optional().describe('GIF output only; rounded to 10 ms.'),
   svg_model: z.string().min(1).optional()
     .describe('SVG output only: the OpenAI text model that writes the SVG, such as gpt-6-astra. Required when the account has SVG author selection enabled.'),
+  svg_reasoning_effort: z.enum(['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max']).optional()
+    .describe("SVG output only: the SVG author's reasoning effort. Omit for the author model's default; supported values depend on that model."),
   thinking_level: z.enum(['minimal', 'medium', 'high']).optional(),
   seed: z.number().int().optional(), grounding: z.boolean().optional(),
 });

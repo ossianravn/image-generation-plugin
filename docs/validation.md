@@ -2,6 +2,10 @@
 
 **Date:** 3 October 2026. **Release:** 0.2.0 development build; provider workflow evidence was collected on 0.1.0. **Machine:** Windows x64, Node 24.19.0, npm 11.17.0.
 
+## SVG author reasoning effort (0.3.1)
+
+**Date:** 23 November 2026. GPT Image 2.6 accepts `svg_reasoning_effort` (`none` to `max`), sent as `svg.reasoning.effort` beside `svg.model`, and refused for non-SVG output before a paid call. The existing SVG provider test now checks the combined `svg` object, and the format refusal test covers effort without SVG. The suite still has 27 tests. Not live-tested: OpenAI documents the field in its API reference, and no paid run was made.
+
 ## Default model and prompting guidance (0.3.0)
 
 **Date:** 10 November 2026. GPT Image 2.6 Flare became the default model, SVG output accepts transparent backgrounds, `inspect_image` reports transparent pixels, and the skill gained a GPT Image 2.6 prompting reference. One new test covers default resolution, provider defaults, model-only selection, and the refusal for OpenRouter without a model; the MCP subprocess test now checks the reported default and transparency. The suite has 27 tests. No paid run was needed: the request sent to OpenAI is unchanged apart from the filled-in model.

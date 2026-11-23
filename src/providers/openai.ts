@@ -18,9 +18,12 @@ const file = (image: InputImage) => new Blob([new Uint8Array(image.bytes)], { ty
 export function openaiAdapter(config: Config, http: Http): ProviderAdapter {
   return {
     async submit({ request, references, mask, markup }, context) {
-      const { svg_model, ...options } = request.options;
+      const { svg_model, svg_reasoning_effort, ...options } = request.options;
+      // The SVG author is configured in one `svg` object: { model, reasoning: { effort } }.
+      const svg = { ...(svg_model ? { model: svg_model } : {}),
+        ...(svg_reasoning_effort ? { reasoning: { effort: svg_reasoning_effort } } : {}) };
       const fields = { model: request.model, prompt: request.prompt, n: request.count, ...options,
-        ...(svg_model ? { svg: { model: svg_model } } : {}) };
+        ...(Object.keys(svg).length ? { svg } : {}) };
       const headers: Record<string, string> = { Authorization: `Bearer ${config.key('openai')}` };
       let init: RequestInit;
       if (references.length) {

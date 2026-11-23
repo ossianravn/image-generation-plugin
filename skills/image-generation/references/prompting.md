@@ -85,6 +85,7 @@ Set `options.output_format: "svg"` on `generate_image` with GPT Image 2.6. `coun
 - For a mark that sits on any surface, set `options.background: "transparent"` and ask for "no backdrop, scenery, or frame".
 - `quality` and `complexity` control the raster reference image the API draws first; a separate text model then writes the SVG.
 - If the call fails with `SVG_MODEL_REQUIRED`, set `options.svg_model` to an OpenAI text model, such as `gpt-6-astra`, and submit again with a new request ID. That is a new paid request.
+- `options.svg_reasoning_effort` (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`) sets how hard the author model works on the SVG, separately from `complexity`. Omit it for the author's default. Raise it when the raster reference looks right but the vector paths are crude or miss detail; lower it for simple icons. Supported values depend on the author model.
 - The plugin saves only static SVG, with no scripts or external links, and rejects anything else.
 
 ## Transparent raster assets

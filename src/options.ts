@@ -48,7 +48,9 @@ export function checkOptions(request: ImageRequest, model: ModelDescriptor): voi
   if (!animated && (options.frame_count !== undefined || options.frame_duration_ms !== undefined)) {
     throw unsupported('frame_count and frame_duration_ms apply to GIF output only.');
   }
-  if (format !== 'svg' && options.svg_model !== undefined) throw unsupported('svg_model applies to SVG output only.');
+  if (format !== 'svg' && (options.svg_model !== undefined || options.svg_reasoning_effort !== undefined)) {
+    throw unsupported('svg_model and svg_reasoning_effort apply to SVG output only.');
+  }
   if (options.background === 'transparent' && format && !['png', 'webp', 'svg'].includes(format)) {
     throw unsupported('Transparent backgrounds need PNG, WebP, or SVG output.');
   }

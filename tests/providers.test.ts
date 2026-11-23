@@ -46,18 +46,18 @@ test('OpenAI markup edits send the annotation layer beside the source image', as
   assert.equal((await openaiAdapter(config(f.directory), http).submit(request, context)).images.length, 1);
 });
 
-test('OpenAI SVG requests name the author model and keep its usage, or explain that one is needed', async () => {
+test('OpenAI SVG requests name the author model and effort and keep its usage, or explain that one is needed', async () => {
   const f = await fixture();
   let reply = response({ data: [{ b64_json: 'PHN2Zy8+' }], usage: { output_tokens: 900 }, svg_usage: { output_tokens: 2400 } });
   const http = new Http(async (url, init) => {
     assert.equal(String(url), 'https://api.openai.com/v1/images/generations');
     const body = JSON.parse(String(init?.body));
-    assert.deepEqual(body.svg, { model: 'gpt-6-astra' });
-    assert.equal('svg_model' in body, false);
+    assert.deepEqual(body.svg, { model: 'gpt-6-astra', reasoning: { effort: 'low' } });
+    assert.equal('svg_model' in body || 'svg_reasoning_effort' in body, false);
     return reply;
   });
   const request = { ...input('openai', 'gpt-image-2.6-flare', f.bytes), references: [] };
-  request.request.options = { output_format: 'svg', svg_model: 'gpt-6-astra' };
+  request.request.options = { output_format: 'svg', svg_model: 'gpt-6-astra', svg_reasoning_effort: 'low' };
   const result = await openaiAdapter(config(f.directory), http).submit(request, context);
   assert.deepEqual(result.usage, { output_tokens: 900, svg_usage: { output_tokens: 2400 } });
   reply = new Response(JSON.stringify({ error: { type: 'invalid_request_error', code: 'missing_required_parameter', param: 'svg.model' } }), { status: 400 });

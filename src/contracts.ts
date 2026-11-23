@@ -13,6 +13,7 @@ export interface ImageOptions {
   frame_count?: number;
   frame_duration_ms?: number;
   svg_model?: string;
+  svg_reasoning_effort?: 'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max';
   thinking_level?: 'minimal' | 'medium' | 'high';
   seed?: number;
   grounding?: boolean;

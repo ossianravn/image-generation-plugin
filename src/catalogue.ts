@@ -36,7 +36,8 @@ export const catalogue: ModelDescriptor[] = [
   // OpenAI does not publish 2.6 reference or output-count limits; the API enforces them.
   ...['flare', 'sunburst'].map(tier => model(
     'openai', `gpt-image-2.6-${tier}`, `GPT Image 2.6 ${tierName(tier)}`, 'images', null,
-    [...openaiControls, 'complexity', 'frame_count', 'frame_duration_ms', 'svg_model'], `${openaiGuide}#gpt-image-26`,
+    [...openaiControls, 'complexity', 'frame_count', 'frame_duration_ms', 'svg_model', 'svg_reasoning_effort'],
+    `${openaiGuide}#gpt-image-26`,
     { masks: true, markup: true, max_count: 10, checked_at: '2026-11-05', values: {
       ...openaiValues, output_format: ['png', 'jpeg', 'webp', 'gif', 'svg'], complexity: ['low', 'medium', 'high'],
     } },

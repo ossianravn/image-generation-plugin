@@ -21,6 +21,7 @@ test('GIF, SVG and size requests that cannot succeed are refused before a paid c
       [{ ...base, count: 2, options: { output_format: 'svg' } }, /Set count to 1/],
       [{ ...base, options: { output_format: 'gif', output_compression: 50 } }, /JPEG and WebP/],
       [{ ...base, options: { frame_count: 4 } }, /GIF output only/],
+      [{ ...base, options: { svg_reasoning_effort: 'low' } }, /SVG output only/],
       [{ ...base, options: { output_format: 'jpeg', background: 'transparent' } }, /PNG, WebP, or SVG/],
       [{ ...base, options: { size: '1000x1000' } }, /multiples of 16/],
       [{ ...base, options: { size: '3840x1072' } }, /between 1:3 and 3:1/],

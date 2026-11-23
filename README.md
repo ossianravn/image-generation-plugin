@@ -2,7 +2,7 @@
 
 ![Image Generation — Create. Reference. Refine. For Codex, Claude Code, and OpenCode.](docs/assets/header.png)
 
-[![Version 0.3.0](https://img.shields.io/badge/version-v0.3.0-CB2727)](#compatibility-and-status) [![Codex plugin](https://img.shields.io/badge/Codex-plugin-202020)](#codex) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?logo=claude&logoColor=white)](#claude-code) [![OpenCode v2 plugin](https://img.shields.io/badge/OpenCode_v2-plugin-343434)](#opencode-v2) [![Node.js 24 or newer](https://img.shields.io/badge/Node.js-24%2B-5FA04E?logo=nodedotjs&logoColor=white)](#install) [![API keys: your own](https://img.shields.io/badge/API_keys-your_own-3568C8)](#connect-your-providers)
+[![Version 0.3.1](https://img.shields.io/badge/version-v0.3.1-CB2727)](#compatibility-and-status) [![Codex plugin](https://img.shields.io/badge/Codex-plugin-202020)](#codex) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?logo=claude&logoColor=white)](#claude-code) [![OpenCode v2 plugin](https://img.shields.io/badge/OpenCode_v2-plugin-343434)](#opencode-v2) [![Node.js 24 or newer](https://img.shields.io/badge/Node.js-24%2B-5FA04E?logo=nodedotjs&logoColor=white)](#install) [![API keys: your own](https://img.shields.io/badge/API_keys-your_own-3568C8)](#connect-your-providers)
 
 **Create the image you need. Keep building in the same conversation.**
 
@@ -314,7 +314,7 @@ For credential rotation/removal, direct MCP configuration, updates, and uninstal
 
 ## Compatibility and status
 
-**v0.3.0 is an early release**, developed against Codex CLI 0.160.0, Claude Code 2.1.288, OpenCode 2.0.18, and Node 24.19.0. The portable package follows [Agent Plugins 1.0](https://agent-plugins.org/specification), with installation adapters for each client.
+**v0.3.1 is an early release**, developed against Codex CLI 0.160.0, Claude Code 2.1.288, OpenCode 2.0.18, and Node 24.19.0. The portable package follows [Agent Plugins 1.0](https://agent-plugins.org/specification), with installation adapters for each client.
 
 Direct GitHub installation has been checked in all three clients on Windows. Automated checks passed in Windows, macOS, and Linux CI. The runtime also has real MCP subprocess checks, a Windows credential-store check, and recorded live provider workflows. Native macOS Keychain/Linux Secret Service access and image rendering in fresh interactive client sessions still need acceptance testing. See the [validation report](docs/validation.md) for the exact boundaries of the evidence.
 

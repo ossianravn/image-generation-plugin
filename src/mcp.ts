@@ -33,7 +33,7 @@ async function guarded(action: () => Promise<ReturnType<typeof result>>) {
 }
 
 export function createServer(runtime: Runtime): McpServer {
-  const server = new McpServer({ name: 'image-generation', version: '0.3.0' });
+  const server = new McpServer({ name: 'image-generation', version: '0.3.1' });
   server.registerTool('credential_status', {
     description: 'Refresh provider key presence and active sources, and return a masked setup command for the user to run in their own terminal. Never accepts or returns API keys; does not authenticate with providers.',
     inputSchema: z.strictObject({}), annotations: readOnly,

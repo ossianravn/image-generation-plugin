@@ -38,7 +38,7 @@ The three added models passed the same three-stage journey on plugin 0.3.0. Both
 | GPT Image 2.6 Sunburst (`gpt-image-2.6-sunburst`) | OpenAI Images | Passed / passed / passed | Markup, GIF, SVG passed | Not published; enforced by the API |
 | Nano Banana 2.1 (`gemini-nano-banana-2.1`) | Gemini stable v1 Interactions | Passed / passed / passed | None defined | 14 |
 
-New controls: `complexity`, `frame_count`, `frame_duration_ms`, and `svg_model` on GPT Image 2.6; `thinking_level` (`minimal`, `medium`, `high`) and resolutions `1K`, `2K`, `4K` on Nano Banana 2.1. GPT Image 2.5 now also lists `xhigh` and `max` quality and markup edits; its 3 October evidence predates those options. Descriptors carry a `values` map wherever a model accepts only part of a control's shared range, and the plugin refuses other values, GIF or SVG requests with references, and out-of-range OpenAI sizes before a paid request.
+New controls: `complexity`, `frame_count`, `frame_duration_ms`, `svg_model`, and (from 0.3.1) `svg_reasoning_effort` on GPT Image 2.6; `thinking_level` (`minimal`, `medium`, `high`) and resolutions `1K`, `2K`, `4K` on Nano Banana 2.1. GPT Image 2.5 now also lists `xhigh` and `max` quality and markup edits; its 3 October evidence predates those options. Descriptors carry a `values` map wherever a model accepts only part of a control's shared range, and the plugin refuses other values, GIF or SVG requests with references, and out-of-range OpenAI sizes before a paid request.
 
 Observations from the run:
 
