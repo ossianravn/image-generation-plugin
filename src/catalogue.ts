@@ -42,6 +42,14 @@ export const catalogue: ModelDescriptor[] = [
       ...openaiValues, output_format: ['png', 'jpeg', 'webp', 'gif', 'svg'], complexity: ['low', 'medium', 'high'],
     } },
   )),
+  // Nano Banana 3 runs on v1beta (see providers/gemini.ts). Masks are binary: white is editable.
+  model('gemini', 'gemini-nano-banana-3', 'Nano Banana 3', 'interactions', 14,
+    ['aspect_ratio', 'resolution', 'thinking_level', 'background', 'output_format'],
+    'https://aistudio.google.com/docs/models/gemini-nano-banana-3',
+    { masks: true, checked_at: '2026-12-11', values: {
+      aspect_ratio: ['1:1', '1:4', '1:8', '2:3', '3:2', '3:4', '4:1', '4:3', '4:5', '5:4', '8:1', '9:16', '16:9', '21:9'],
+      resolution: ['1K', '2K', '4K', '8K'], thinking_level: ['minimal', 'medium', 'high'], output_format: ['png', 'jpeg'],
+    } }),
   model('gemini', 'gemini-nano-banana-2.1', 'Nano Banana 2.1', 'interactions', 14,
     ['aspect_ratio', 'resolution', 'thinking_level'], 'https://aistudio.google.com/docs/models/gemini-nano-banana-2.1',
     { checked_at: '2026-11-05', values: { resolution: ['1K', '2K', '4K'], thinking_level: ['minimal', 'medium', 'high'] } }),
@@ -72,7 +80,7 @@ export const defaultProvider: Provider = 'openai';
 /** The model used when a request names a provider but no model. OpenRouter routes need an explicit model. */
 export const defaultModels: Partial<Record<Provider, string>> = {
   openai: 'gpt-image-2.6-flare',
-  gemini: 'gemini-nano-banana-2.1',
+  gemini: 'gemini-nano-banana-3',
   replicate: 'black-forest-labs/flux-3-image',
 };
 

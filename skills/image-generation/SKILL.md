@@ -14,7 +14,8 @@ When the user wants to configure providers, or a chosen provider has no key, cal
 GPT Image 2.6 is the default. Omit `provider` and `model` to use **GPT Image 2.6 Flare**.
 
 - Use `model: "gpt-image-2.6-sunburst"` for dense or small text, slides, diagrams, complex layouts, precise edits, and edits that must preserve a person's identity or a product's shape.
-- Use Gemini (Nano Banana) or any other provider only when the user asks for it by provider or model name. A provider name alone selects its default model, such as Nano Banana 2.1 for `gemini`.
+- Use Gemini (Nano Banana) or any other provider only when the user asks for it by provider or model name. A provider name alone selects its default model, such as Nano Banana 3 for `gemini`.
+- Nano Banana 3 (`gemini-nano-banana-3`) offers `resolution` up to `8K`, `background: "transparent"` (PNG only), and hard-mask edits. Its `mask` is a black-and-white PNG the size of the first reference, where white marks the area to edit; that base image must be between 512×512 and 2048×2048 in area. An 8K image costs about ten times a 1K one, so use 8K only when the user asks for it.
 - If OpenAI has no key, say so and offer setup. Do not switch to another provider unless the user chooses it.
 
 ## Workflow

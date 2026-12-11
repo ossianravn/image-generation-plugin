@@ -34,7 +34,7 @@ export const requestSchema = z.strictObject({
   prompt: z.string().trim().min(1),
   output_directory: z.string().refine(isAbsolute, 'Use an absolute output directory.'),
   references: z.array(z.string().min(1)).default([]).describe('Absolute local image paths or artifact IDs.'),
-  mask: z.string().optional().describe('OpenAI edit mask: PNG with alpha, matching the first reference dimensions.'),
+  mask: z.string().optional().describe('Edit mask matching the first reference dimensions. OpenAI: PNG with alpha, transparent pixels are edited. Gemini Nano Banana 3: black-and-white PNG, white pixels are edited.'),
   markup: z.string().optional().describe('OpenAI edit markup: transparent PNG annotation layer, matching the first reference dimensions.'),
   count: z.number().int().positive().default(1),
   options: optionsSchema.default({}),
@@ -59,7 +59,7 @@ export function parseRequest(raw: unknown, operation: Operation): ImageRequest {
     throw new ImageError('COUNT_UNSUPPORTED', `${model.name} accepts up to ${model.max_count} images per request on this route.`);
   }
   if (request.mask && (!model.masks || operation !== 'edit')) {
-    throw new ImageError('MASK_UNSUPPORTED', 'Masks are supported for OpenAI edits only.');
+    throw new ImageError('MASK_UNSUPPORTED', 'Masks are supported for edits with OpenAI GPT Image and Gemini Nano Banana 3 only.');
   }
   if (request.markup && (!model.markup || operation !== 'edit')) {
     throw new ImageError('MARKUP_UNSUPPORTED', 'Markup is supported for OpenAI GPT Image 2.5 and 2.6 edits only.');

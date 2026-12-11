@@ -272,7 +272,7 @@ GIF and SVG start from your description alone; they can't use reference images. 
 | Provider | Curated models |
 | --- | --- |
 | OpenAI | GPT Image 2.6 Flare, GPT Image 2.6 Sunburst, GPT Image 2.5 Flare, GPT Image 2.5 Sunburst |
-| Google Gemini | Nano Banana 2.1, Nano Banana 2, Nano Banana Pro |
+| Google Gemini | Nano Banana 3, Nano Banana 2.1, Nano Banana 2, Nano Banana Pro |
 | Replicate | FLUX 3 Image |
 | OpenRouter | Seedream 5.0 Pro, MAI-Image-2.6, Grok Imagine Image 2.0, Qwen Image 3, Qwen Image 3 Pro, Muse Image |
 

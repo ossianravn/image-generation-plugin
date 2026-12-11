@@ -107,6 +107,25 @@ test('Gemini passes a thinking level as generation config', async () => {
   assert.equal((await geminiAdapter(config(f.directory), http).submit(request, context)).images.length, 1);
 });
 
+test('Nano Banana 3 uses v1beta with a mask-tagged base image, transparency and output type', async () => {
+  const f = await fixture();
+  const http = new Http(async (url, init) => {
+    assert.equal(String(url), 'https://generativelanguage.googleapis.com/v1beta/interactions');
+    assert.equal((init?.headers as Record<string, string>)['Api-Revision'], '2026-05-20');
+    const body = JSON.parse(String(init?.body));
+    assert.equal(body.model, 'gemini-nano-banana-3');
+    assert.deepEqual(body.input.map((part: { type: string; annotations?: { reference_type: string }[] }) =>
+      part.annotations?.[0]?.reference_type ?? part.type), ['base_image', 'mask', 'text']);
+    assert.deepEqual(body.response_format, { type: 'image', aspect_ratio: '1:1', image_size: '8K',
+      mime_type: 'image/png', background: 'transparent' });
+    return response({ steps: [{ type: 'model_output', content: [{ type: 'image', data: 'final' }] }] });
+  });
+  const request = input('gemini', 'gemini-nano-banana-3', f.bytes);
+  request.mask = { path: 'C:/mask.png', bytes: f.bytes, width: 384, height: 384, mime: 'image/png' };
+  request.request.options = { aspect_ratio: '1:1', resolution: '8K', output_format: 'png', background: 'transparent' };
+  assert.equal((await geminiAdapter(config(f.directory), http).submit(request, context)).images.length, 1);
+});
+
 test('OpenRouter refuses unsupported controls before a paid POST', async () => {
   const f = await fixture();
   let calls = 0;

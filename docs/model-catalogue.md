@@ -26,7 +26,15 @@ The listed maximums are capability metadata, not maximum-count live tests. The l
 
 ## Default model
 
-Requests that omit `provider` and `model` use GPT Image 2.6 Flare (since 10 November 2026). A provider without a model uses its default: Flare for OpenAI, Nano Banana 2.1 for Gemini, FLUX 3 Image for Replicate. OpenRouter needs an explicit model. A model ID alone selects its provider. `list_models` returns the overall default and marks each provider default with `provider_default`. The bundled skill uses other providers only when the user asks for them.
+Requests that omit `provider` and `model` use GPT Image 2.6 Flare (since 10 November 2026). A provider without a model uses its default: Flare for OpenAI, Nano Banana 3 for Gemini (Nano Banana 2.1 before 11 December 2026), FLUX 3 Image for Replicate. OpenRouter needs an explicit model. A model ID alone selects its provider. `list_models` returns the overall default and marks each provider default with `provider_default`. The bundled skill uses other providers only when the user asks for them.
+
+## Added 11 December 2026
+
+| Model | Provider and API | Core journey | Feature stages | Reference limit |
+| --- | --- | --- | --- | --- |
+| Nano Banana 3 (`gemini-nano-banana-3`) | Gemini v1beta Interactions, `Api-Revision: 2026-05-20` | Not live-tested | Not live-tested | 14 |
+
+Nano Banana 3 is Google's stable successor to Nano Banana 2.1 and is now the Gemini default. The plugin sends it to `v1beta`, because Google documents its transparency and hard-mask edits only there; the older Gemini models stay on the live-tested `v1` route. Controls: `aspect_ratio` (1:1, 1:4, 1:8, 2:3, 3:2, 3:4, 4:1, 4:3, 4:5, 5:4, 8:1, 9:16, 16:9, 21:9), `resolution` (1K, 2K, 4K, 8K), `thinking_level`, `background` (`auto`, `opaque`, `transparent`) and `output_format` (`png`, `jpeg`; transparent needs PNG). A `mask` edit tags the first reference as `base_image` and the mask as `mask`; white mask pixels are editable. Google prices output at about $0.034 (1K), $0.050 (2K), $0.113 (4K) and $0.340 (8K) per image. Not exposed yet: layer decomposition, object segmentation, dense perception maps, direct upsampling and layered SVG, which each need their own request shape and multi-image handling. Source: [model page](https://aistudio.google.com/docs/models/gemini-nano-banana-3) and [image generation guide](https://aistudio.google.com/docs/image-generation), read 11 December 2026.
 
 ## Added 5 November 2026
 

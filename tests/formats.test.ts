@@ -28,6 +28,9 @@ test('GIF, SVG and size requests that cannot succeed are refused before a paid c
       [{ ...base, model: 'gpt-image-2.5-flare', options: { output_format: 'gif' } }, /accepts output_format values png, jpeg, webp/],
       [{ ...base, model: 'gpt-image-2.5-flare', options: { complexity: 'low' } }, /does not support the complexity control/],
       [{ ...base, provider: 'gemini', model: 'gemini-nano-banana-2.1', options: { resolution: '512' } }, /1K, 2K, 4K/],
+      [{ ...base, provider: 'gemini', model: 'gemini-nano-banana-2.1', options: { background: 'transparent' } }, /does not support the background/],
+      [{ ...base, provider: 'gemini', model: 'gemini-nano-banana-3', options: { output_format: 'jpeg', background: 'transparent' } }, /PNG, WebP, or SVG/],
+      [{ ...base, provider: 'gemini', model: 'gemini-nano-banana-3', options: { aspect_ratio: '7:3' } }, /accepts aspect_ratio values/],
     ] as const) await assert.rejects(runtime.start(raw, 'generate'), pattern);
     await runtime.wait((await runtime.start({ ...base, request_id: 'svg-transparent',
       options: { output_format: 'svg', background: 'transparent' } }, 'generate')).id, 3000);
@@ -50,7 +53,7 @@ test('requests without a provider or model use GPT Image 2.6 Flare, and a model 
     for (const [id, extra] of [['default', {}], ['gemini', { provider: 'gemini' }], ['by-id', { model: 'gpt-image-2.6-sunburst' }]] as const) {
       await runtime.wait((await runtime.start({ ...base, ...extra, request_id: id }, 'generate')).id, 3000);
     }
-    assert.deepEqual(models, ['openai:gpt-image-2.6-flare', 'gemini:gemini-nano-banana-2.1', 'openai:gpt-image-2.6-sunburst']);
+    assert.deepEqual(models, ['openai:gpt-image-2.6-flare', 'gemini:gemini-nano-banana-3', 'openai:gpt-image-2.6-sunburst']);
     const job = await runtime.start({ ...base, request_id: 'default' }, 'generate');
     assert.equal(job.model, 'gpt-image-2.6-flare');
     await assert.rejects(runtime.start({ ...base, request_id: 'router', provider: 'openrouter' }, 'generate'), /Name a openrouter model/);

@@ -22,16 +22,27 @@ export async function prepare(request: ImageRequest, operation: Operation, store
     || image.width * image.height > 16_000_000)) {
     throw new ImageError('REFERENCE_DIMENSIONS', 'FLUX 3 references must be at least 256×256 pixels and at most 16 megapixels.');
   }
-  if (mask) {
-    const first = references[0];
-    const info = await inspect(mask.bytes);
-    if (!first || mask.mime !== 'image/png' || !info.alpha
-      || mask.width !== first.width || mask.height !== first.height) {
-      throw new ImageError('MASK_FORMAT', 'The mask must be a PNG with alpha and the same dimensions as the first reference.');
-    }
-  }
+  if (mask) await checkMask(request, mask, references[0]);
   if (markup) await checkMarkup(markup, references[0]);
   return { request, operation, references, mask, markup };
+}
+
+// OpenAI masks use alpha (transparent is edited). Gemini Nano Banana 3 masks are binary PNGs (white is edited),
+// on a base image between 512×512 and the 2K budget with at most an 8:1 aspect ratio (checked 2026-12-11).
+async function checkMask(request: ImageRequest, mask: InputImage, first: InputImage | undefined): Promise<void> {
+  const gemini = request.provider === 'gemini';
+  const alpha = gemini || (await inspect(mask.bytes)).alpha;
+  if (!first || mask.mime !== 'image/png' || !alpha || mask.width !== first.width || mask.height !== first.height) {
+    throw new ImageError('MASK_FORMAT', gemini
+      ? 'The mask must be a black-and-white PNG with the same dimensions as the first reference; white marks the area to edit.'
+      : 'The mask must be a PNG with alpha and the same dimensions as the first reference.');
+  }
+  const pixels = first.width * first.height;
+  if (gemini && (pixels < 512 * 512 || pixels > 2048 * 2048
+    || Math.max(first.width, first.height) > 8 * Math.min(first.width, first.height))) {
+    throw new ImageError('REFERENCE_DIMENSIONS',
+      'For a Gemini mask edit, resize the first reference to between 512×512 and 2048×2048 pixels in area, with at most an 8:1 aspect ratio, and the mask with it.');
+  }
 }
 
 // OpenAI markup limits, from its image generation guide (checked 2026-11-05).
