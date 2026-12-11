@@ -90,9 +90,21 @@ On the check date, the public `https://opencode.ai/config.json` schema rejected 
 
 OpenCode v1 has a different configuration format and is not covered by this recipe.
 
+### Google Antigravity
+
+`agy plugin install https://github.com/ossianravn/image-generation-plugin` (or a local checkout's path) installs the plugin for the Antigravity app, IDE and CLI. Antigravity reads `.antigravity-plugin/plugin.json`, which takes precedence over the portable root `plugin.json`, plus `mcp_config.json` and `skills/`. It ignores `.mcp.json` and `mcp.json`, so `agy plugin validate .` warns about them; that is expected for a repository that also serves other hosts. The server runs with `${PLUGIN_ROOT}` and stores its dependency cache and jobs in Antigravity's `PLUGIN_DATA` directory.
+
+Antigravity prefixes tool names with `mcp_image-generation_image-generation_` and drops tools whose own name is longer than 26 characters. Keep new tool names within that limit.
+
+For a standalone MCP entry instead of the plugin, run `node dist/cli.js host-config --host antigravity`, merge `mcpServers` into `~/.gemini/config/mcp_config.json`, and copy the folder named in `skills` to `~/.gemini/config/skills/`.
+
+### Gemini CLI
+
+`gemini extensions install https://github.com/ossianravn/image-generation-plugin` reads the root `gemini-extension.json` and discovers `skills/image-generation` automatically. Gemini CLI starts MCP servers with a reduced environment and redacts variables whose names contain `KEY`, `TOKEN` or `SECRET`, including `GEMINI_API_KEY`, so environment overrides do not reach this server; use the OS credential store. Gemini CLI has no writable plugin-data variable, so jobs and the dependency cache use the default data directory. For a manual entry in `settings.json`, use `host-config --host gemini`.
+
 ### Updating and removing
 
-Git-installed plugins use the host's update mechanism. Refresh the Codex marketplace with `codex plugin marketplace upgrade image-generation`, refresh the Claude marketplace with `claude plugin marketplace update image-generation`, or run `opencode plugin update github:ossianravn/image-generation-plugin`. Install the available plugin update in the client and start a new session. A changed runtime gets a separate cache; older runtime caches remain available until you remove the plugin's data. Credentials remain shared across updates.
+Git-installed plugins use the host's update mechanism. Refresh the Codex marketplace with `codex plugin marketplace upgrade image-generation`, refresh the Claude marketplace with `claude plugin marketplace update image-generation`, run `opencode plugin update github:ossianravn/image-generation-plugin`, rerun `agy plugin install` with the same URL, or run `gemini extensions update image-generation`. Install the available plugin update in the client and start a new session. A changed runtime gets a separate cache; older runtime caches remain available until you remove the plugin's data. Credentials remain shared across updates.
 
 Build a new release directory, point the host at that release, and restart/reload its MCP connection. Shared OS credentials survive package updates and data-directory changes. Keep the same data directory to retain jobs and any legacy credential file. Direct MCP configurations need their executable path updated when the release path changes. Add `--env-file /absolute/path/to/credentials.env` to `host-config` only when you deliberately want that override.
 

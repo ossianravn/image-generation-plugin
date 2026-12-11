@@ -24,7 +24,7 @@ Commands:
   edit         Edit using a JSON request with references (--request FILE)
   job          Fetch/recover a job (--id ID)
   cancel       Request cancellation (--id ID)
-  host-config  Print MCP configuration (--host codex|claude|opencode)
+  host-config  Print MCP configuration (--host codex|claude|opencode|gemini|antigravity)
 
 Options:
   --env-file FILE   Explicit credential file; environment values take precedence

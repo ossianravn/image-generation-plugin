@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "image-generation": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/bin/image-generation.mjs", "serve"]
+    }
+  }
+}

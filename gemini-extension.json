@@ -1,0 +1,12 @@
+{
+  "name": "image-generation",
+  "version": "0.4.0",
+  "description": "Generate and edit project images with OpenAI, Gemini, Replicate, and OpenRouter using your own API keys.",
+  "mcpServers": {
+    "image-generation": {
+      "command": "node",
+      "args": ["${extensionPath}${/}bin${/}image-generation.mjs", "serve"],
+      "cwd": "${extensionPath}"
+    }
+  }
+}

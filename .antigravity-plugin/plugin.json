@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "image-generation",
+  "displayName": "Image Generation",
+  "version": "0.4.0",
+  "description": "Generate and edit project images with OpenAI, Gemini, Replicate, and OpenRouter using your own API keys.",
+  "logo": "assets/logo.svg",
+  "author": { "name": "ossianravn", "url": "https://github.com/ossianravn" },
+  "homepage": "https://github.com/ossianravn/image-generation-plugin",
+  "repository": "https://github.com/ossianravn/image-generation-plugin",
+  "keywords": ["images", "generation", "editing", "mcp"],
+  "suggestedPrompts": [
+    "Check which image providers are configured",
+    "Generate a hero image for this project's README",
+    "Make a transparent PNG icon of a paper plane with Nano Banana 3"
+  ]
+}

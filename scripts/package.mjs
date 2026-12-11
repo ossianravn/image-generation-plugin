@@ -8,7 +8,7 @@ const stamp = new Date().toISOString().replace(/[:.]/g, '-');
 const output = join(root, 'releases', `${pkg.version}-${process.platform}-${process.arch}-${stamp}`);
 const portable = join(output, 'portable');
 await mkdir(portable, { recursive: true });
-for (const name of ['index.js', 'dist', 'bin', 'bootstrap', 'opencode', 'src', 'skills', 'plugin.json', 'mcp.json', 'README.md', '.env.example', 'package.json', 'npm-shrinkwrap.json', 'docs']) {
+for (const name of ['index.js', 'dist', 'bin', 'bootstrap', 'opencode', 'src', 'skills', 'plugin.json', 'mcp.json', 'mcp_config.json', 'gemini-extension.json', '.antigravity-plugin', 'assets', 'README.md', '.env.example', 'package.json', 'npm-shrinkwrap.json', 'docs']) {
   await cp(join(root, name), join(portable, name), { recursive: true });
 }
 if (!process.env.npm_execpath) throw new Error('Run packaging through npm run package.');

@@ -26,8 +26,10 @@ async function checkCode(directory) {
   }
 }
 for (const directory of ['src', 'tests', 'scripts', 'bin', 'bootstrap', 'opencode']) await checkCode(directory);
-const claudeManifest = JSON.parse(await readFile('.claude-plugin/plugin.json', 'utf8'));
-if (claudeManifest.version !== pkg.version) problems.push('Claude and package versions disagree.');
+for (const [host, file] of [['Claude', '.claude-plugin/plugin.json'], ['Antigravity', '.antigravity-plugin/plugin.json'],
+  ['Gemini CLI', 'gemini-extension.json']]) {
+  if (JSON.parse(await readFile(file, 'utf8')).version !== pkg.version) problems.push(`${host} and package versions disagree.`);
+}
 if ((await readFile('index.js', 'utf8')).split(/\r?\n/).length > 300) problems.push('index.js exceeds 300 lines.');
 
 const skill = await readFile('skills/image-generation/SKILL.md', 'utf8');

@@ -2,11 +2,11 @@
 
 ![Image Generation — Create. Reference. Refine. For Codex, Claude Code, and OpenCode.](docs/assets/header.png)
 
-[![Version 0.3.1](https://img.shields.io/badge/version-v0.3.1-CB2727)](#compatibility-and-status) [![Codex plugin](https://img.shields.io/badge/Codex-plugin-202020)](#codex) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?logo=claude&logoColor=white)](#claude-code) [![OpenCode v2 plugin](https://img.shields.io/badge/OpenCode_v2-plugin-343434)](#opencode-v2) [![Node.js 24 or newer](https://img.shields.io/badge/Node.js-24%2B-5FA04E?logo=nodedotjs&logoColor=white)](#install) [![API keys: your own](https://img.shields.io/badge/API_keys-your_own-3568C8)](#connect-your-providers)
+[![Version 0.4.0](https://img.shields.io/badge/version-v0.4.0-CB2727)](#compatibility-and-status) [![Codex plugin](https://img.shields.io/badge/Codex-plugin-202020)](#codex) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?logo=claude&logoColor=white)](#claude-code) [![OpenCode v2 plugin](https://img.shields.io/badge/OpenCode_v2-plugin-343434)](#opencode-v2) [![Node.js 24 or newer](https://img.shields.io/badge/Node.js-24%2B-5FA04E?logo=nodedotjs&logoColor=white)](#install) [![API keys: your own](https://img.shields.io/badge/API_keys-your_own-3568C8)](#connect-your-providers)
 
 **Create the image you need. Keep building in the same conversation.**
 
-Generate project artwork, combine reference images, and refine the result with your coding agent. Images are saved directly into your project. Bring your own **OpenAI, Google Gemini, Replicate, or OpenRouter** keys; configure them once and use them across **Codex, Claude Code, and OpenCode v2**.
+Generate project artwork, combine reference images, and refine the result with your coding agent. Images are saved directly into your project. Bring your own **OpenAI, Google Gemini, Replicate, or OpenRouter** keys; configure them once and use them across **Codex, Claude Code, OpenCode v2, Google Antigravity, and Gemini CLI**.
 
 **14 curated models** · **Generation + references + editing** · **GIF and SVG output** · **Shared OS credential storage**
 
@@ -26,6 +26,8 @@ Choose the client you use:
 | **Codex** | [Register the marketplace from a chat, then install in Plugins](#codex) |
 | **Claude Code** | [Paste the complete slash commands into your session](#claude-code) |
 | **OpenCode v2** | [Ask OpenCode to run its plugin installer](#opencode-v2) |
+| **Google Antigravity** (app, IDE, `agy` CLI) | [Install the plugin with `agy`](#google-antigravity) |
+| **Gemini CLI** | [Install it as a Gemini CLI extension](#gemini-cli) |
 
 ### Codex
 
@@ -181,12 +183,34 @@ Look for `image-generation  connected`. Continue with provider setup below.
 
 This uses [OpenCode v2's Git package installer](https://opencode.ai/v2/docs/plugins/#manage). OpenCode v1 is not supported by this adapter.
 
+### Google Antigravity
+
+The Antigravity app, the standalone IDE and the `agy` CLI share one plugin folder, so one install covers all three. In your terminal, run:
+
+```sh
+agy plugin install https://github.com/ossianravn/image-generation-plugin
+```
+
+Check that it loaded with `agy plugin list`: look for `image-generation (enabled, …)` with `1 skill, 1 MCP server`. Start a new conversation and ask Antigravity to use Image Generation's `credential_status` tool, then [connect your providers](#connect-your-providers).
+
+Antigravity installs a copy into `~/.gemini/config/plugins/image-generation/`. To update, run the same install command again; `agy plugin uninstall image-generation` removes it. If you don't have `agy` yet, see [Antigravity's CLI install guide](https://antigravity.google/docs/getting-started).
+
+### Gemini CLI
+
+Run:
+
+```sh
+gemini extensions install https://github.com/ossianravn/image-generation-plugin
+```
+
+Restart Gemini CLI, then check `/mcp` for `image-generation` and ask it to run `credential_status`. Gemini CLI gives MCP servers a reduced environment and hides variables such as `OPENAI_API_KEY` and `GEMINI_API_KEY` from them, so save keys with the [setup wizard](#connect-your-providers) rather than relying on shell variables. Update with `gemini extensions update image-generation`.
+
 > [!NOTE]
 > The first connection downloads the plugin's locked runtime dependencies into a local cache. Allow that setup to finish; later launches reuse it. If the client times out on that first connection, reconnect or reopen it after setup completes.
 
 ## Connect your providers
 
-**Do this once per computer and OS user.** The same saved keys work across all three clients. Your coding-agent subscription does not include image API credits.
+**Do this once per computer and OS user.** The same saved keys work across every supported client. Your coding-agent subscription does not include image API credits.
 
 **1. Create an OpenAI key.** OpenAI's GPT Image 2.6 is the default model. Add keys for other providers only if you want to ask for their models by name.
 
@@ -314,7 +338,7 @@ For credential rotation/removal, direct MCP configuration, updates, and uninstal
 
 ## Compatibility and status
 
-**v0.3.1 is an early release**, developed against Codex CLI 0.160.0, Claude Code 2.1.288, OpenCode 2.0.18, and Node 24.19.0. The portable package follows [Agent Plugins 1.0](https://agent-plugins.org/specification), with installation adapters for each client.
+**v0.4.0 is an early release**, developed against Codex CLI 0.160.0, Claude Code 2.1.288, OpenCode 2.0.18, Antigravity CLI 1.5.29, and Node 24.19.0. The Gemini CLI extension follows Gemini CLI's extension reference but has not been run in Gemini CLI. The portable package follows [Agent Plugins 1.0](https://agent-plugins.org/specification), with installation adapters for each client.
 
 Direct GitHub installation has been checked in all three clients on Windows. Automated checks passed in Windows, macOS, and Linux CI. The runtime also has real MCP subprocess checks, a Windows credential-store check, and recorded live provider workflows. Native macOS Keychain/Linux Secret Service access and image rendering in fresh interactive client sessions still need acceptance testing. See the [validation report](docs/validation.md) for the exact boundaries of the evidence.
 
