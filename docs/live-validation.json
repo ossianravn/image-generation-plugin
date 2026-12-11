@@ -1,6 +1,6 @@
 {
-  "recorded_with": "0.3.0",
-  "recorded_at": "2026-11-05T16:50:21.098Z",
+  "recorded_with": "0.4.0",
+  "recorded_at": "2026-12-11T14:07:58.370Z",
   "fixture": "scripts/live-check.ts",
   "scope": "One text generation, two-reference composition, and single-reference edit per model, plus markup, GIF, and SVG stages where a model documents them; controls and quality are not exhaustively tested.",
   "workflows": [
@@ -599,6 +599,93 @@
           "width": 1312,
           "height": 1199,
           "sha256": "6b9892945c4836b2370b2a594b2182c0fd58fcb980f96cde0a44d8bee0f247fa"
+        }
+      ]
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-nano-banana-3",
+      "api": "interactions",
+      "stage": "generate",
+      "run": "nb3-2026-12-11",
+      "plugin_version": "0.4.0",
+      "job_id": "3fc7372ba24d4a49a62337e4f2ad65cd4cb00a0030bfa0361e9ccd9efcbf0827",
+      "completed_at": "2026-12-11T14:07:21.897Z",
+      "usage": {
+        "total_tokens": 2041,
+        "total_input_tokens": 26,
+        "total_cached_tokens": 0,
+        "total_output_tokens": 1120,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 895,
+        "initial_input_tokens": 26
+      },
+      "artifacts": [
+        {
+          "id": "artifact:3fc7372ba24d4a49a62337e4f2ad65cd4cb00a0030bfa0361e9ccd9efcbf0827:0",
+          "path": ".image-generation/live/nb3-2026-12-11/gemini-nano-banana-3/3fc7372ba24d4a49a62337e4f2ad65cd4cb00a0030bfa0361e9ccd9efcbf0827-1.jpg",
+          "mime_type": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "sha256": "4a74da3868b33829f9bb0bd2535d10c5855a28a738b25ee426c3c5c89710388f"
+        }
+      ]
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-nano-banana-3",
+      "api": "interactions",
+      "stage": "reference",
+      "run": "nb3-2026-12-11",
+      "plugin_version": "0.4.0",
+      "job_id": "9e40d9f545386d86e211b93b0112481a3703078f1b09282dd8fe1ce0e57ef603",
+      "completed_at": "2026-12-11T14:07:32.891Z",
+      "usage": {
+        "total_tokens": 4065,
+        "total_input_tokens": 2286,
+        "total_cached_tokens": 0,
+        "total_output_tokens": 1120,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 659,
+        "initial_input_tokens": 2286
+      },
+      "artifacts": [
+        {
+          "id": "artifact:9e40d9f545386d86e211b93b0112481a3703078f1b09282dd8fe1ce0e57ef603:0",
+          "path": ".image-generation/live/nb3-2026-12-11/gemini-nano-banana-3/9e40d9f545386d86e211b93b0112481a3703078f1b09282dd8fe1ce0e57ef603-1.jpg",
+          "mime_type": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "sha256": "36f6b349a5e03fbeac01a3d27c835e7cf77a9543de74abc276bcb03bff81fe28"
+        }
+      ]
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-nano-banana-3",
+      "api": "interactions",
+      "stage": "edit",
+      "run": "nb3-2026-12-11",
+      "plugin_version": "0.4.0",
+      "job_id": "7ef5910a24fda4dc8fd081e2e3a134593f5b3f767d136ba6a2bd6d92bbf9ec28",
+      "completed_at": "2026-12-11T14:07:40.924Z",
+      "usage": {
+        "total_tokens": 2664,
+        "total_input_tokens": 1149,
+        "total_cached_tokens": 0,
+        "total_output_tokens": 1120,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 395,
+        "initial_input_tokens": 1149
+      },
+      "artifacts": [
+        {
+          "id": "artifact:7ef5910a24fda4dc8fd081e2e3a134593f5b3f767d136ba6a2bd6d92bbf9ec28:0",
+          "path": ".image-generation/live/nb3-2026-12-11/gemini-nano-banana-3/7ef5910a24fda4dc8fd081e2e3a134593f5b3f767d136ba6a2bd6d92bbf9ec28-1.jpg",
+          "mime_type": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "sha256": "ac09225ace6ee887e9ac87b1b9cf01d1343e3b7d5210ea9e06cab569690b24a1"
         }
       ]
     },

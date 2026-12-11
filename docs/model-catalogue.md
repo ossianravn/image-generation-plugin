@@ -32,7 +32,9 @@ Requests that omit `provider` and `model` use GPT Image 2.6 Flare (since 10 Nove
 
 | Model | Provider and API | Core journey | Feature stages | Reference limit |
 | --- | --- | --- | --- | --- |
-| Nano Banana 3 (`gemini-nano-banana-3`) | Gemini v1beta Interactions, `Api-Revision: 2026-05-20` | Not live-tested | Not live-tested | 14 |
+| Nano Banana 3 (`gemini-nano-banana-3`) | Gemini v1beta Interactions, `Api-Revision: 2026-05-20` | Passed / passed / passed | Transparency and masks not live-tested | 14 |
+
+Live run `nb3-2026-12-11` on plugin 0.4.0 passed generate, two-reference composition and edit at `1K`, `1:1`; the outputs were visually reviewed. Each step returned a 1024×1024 JPEG and billed 1,120 image tokens plus 395–895 thinking tokens at the default `medium` level, about $0.12 for the three steps. The edit changed only the mug body to cobalt and kept the emblem, cube, table and lighting. Records are in [live-validation.json](live-validation.json).
 
 Nano Banana 3 is Google's stable successor to Nano Banana 2.1 and is now the Gemini default. The plugin sends it to `v1beta`, because Google documents its transparency and hard-mask edits only there; the older Gemini models stay on the live-tested `v1` route. Controls: `aspect_ratio` (1:1, 1:4, 1:8, 2:3, 3:2, 3:4, 4:1, 4:3, 4:5, 5:4, 8:1, 9:16, 16:9, 21:9), `resolution` (1K, 2K, 4K, 8K), `thinking_level`, `background` (`auto`, `opaque`, `transparent`) and `output_format` (`png`, `jpeg`; transparent needs PNG). A `mask` edit tags the first reference as `base_image` and the mask as `mask`; white mask pixels are editable. Google prices output at about $0.034 (1K), $0.050 (2K), $0.113 (4K) and $0.340 (8K) per image. Not exposed yet: layer decomposition, object segmentation, dense perception maps, direct upsampling and layered SVG, which each need their own request shape and multi-image handling. Source: [model page](https://aistudio.google.com/docs/models/gemini-nano-banana-3) and [image generation guide](https://aistudio.google.com/docs/image-generation), read 11 December 2026.
 

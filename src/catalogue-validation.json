@@ -45,6 +45,16 @@
     ],
     "references_tested": 2
   },
+  "gemini:gemini-nano-banana-3": {
+    "checked_at": "2026-12-11T14:07:40.924Z",
+    "plugin_version": "0.4.0",
+    "completed_workflows": [
+      "generate",
+      "reference",
+      "edit"
+    ],
+    "references_tested": 2
+  },
   "gemini:gemini-nano-banana-2.1": {
     "checked_at": "2026-11-05T16:44:47.462Z",
     "plugin_version": "0.3.0",
