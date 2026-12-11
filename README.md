@@ -193,7 +193,7 @@ agy plugin install https://github.com/ossianravn/image-generation-plugin
 
 Check that it loaded with `agy plugin list`: look for `image-generation (enabled, …)` with `1 skill, 1 MCP server`. Start a new conversation and ask Antigravity to use Image Generation's `credential_status` tool, then [connect your providers](#connect-your-providers).
 
-Antigravity installs a copy into `~/.gemini/config/plugins/image-generation/`. To update, run the same install command again; `agy plugin uninstall image-generation` removes it. If you don't have `agy` yet, see [Antigravity's CLI install guide](https://antigravity.google/docs/getting-started).
+Antigravity installs a copy into `~/.gemini/config/plugins/image-generation/`. To update, quit the Antigravity app and run the same install command again; on Windows the open app locks the plugin folder, and the install fails with "Access is denied" or "being used by another process". `agy plugin uninstall image-generation` removes the plugin. If you don't have `agy` yet, see [Antigravity's CLI install guide](https://antigravity.google/docs/getting-started).
 
 ### Gemini CLI
 
